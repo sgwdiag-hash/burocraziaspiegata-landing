@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Burocrazia Spiegata — Înțelege orice document italian în 30 secunde</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-ul care explică documentele italiene pe înțelesul tuturor. Pentru românii din Italia. Primul document gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --bianco: #FAFAF7;
+    --crema: #F5F1E8;
+    --nero: #0A0A0A;
+    --grigio: #6B6B6B;
+    --verde: #1B4D3E;
+    --giallo: #F4D35E;
+    --rosso-stamp: #D62828;
+    --rosso-ro: #CE1126;
+    --blu-ro: #002B7F;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Geist', -apple-system, sans-serif;
+    background: var(--bianco);
+    color: var(--nero);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  
+  /* ─── LANG SWITCHER ─── */
+  .lang-bar {
+    background: var(--nero);
+    color: var(--bianco);
+    padding: 8px 0;
+    font-size: 13px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .lang-bar span {
+    margin: 0 12px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .lang-bar span.active { background: var(--giallo); color: var(--nero); }
+  .lang-bar span:hover { background: rgba(255,255,255,0.15); }
+  .lang-bar span.active:hover { background: var(--giallo); }
+  
+  /* ─── HEADER ─── */
+  header {
+    padding: 20px 0;
+    border-bottom: 1px solid #E5E3DD;
+    position: sticky;
+    top: 0;
+    background: var(--bianco);
+    z-index: 10;
+    backdrop-filter: blur(10px);
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--nero);
+    letter-spacing: -0.01em;
+  }
+  .logo em { 
+    font-style: italic;
+    color: var(--verde);
+  }
+  .nav-right { display: flex; gap: 16px; align-items: center; }
+  .btn-small {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline {
+    color: var(--nero);
+    border: 1px solid var(--nero);
+  }
+  .btn-outline:hover { background: var(--nero); color: var(--bianco); }
+  .btn-filled {
+    background: var(--nero);
+    color: var(--bianco);
+  }
+  .btn-filled:hover { background: var(--verde); }
+  
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 0 120px;
+    position: relative;
+  }
+  
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--crema);
+    border: 1px solid #D4CFC0;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: "🇷🇴";
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    max-width: 14ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--verde);
+  }
+  h1 .highlight {
+    position: relative;
+    white-space: nowrap;
+  }
+  h1 .highlight::before {
+    content: "";
+    position: absolute;
+    bottom: 0.1em;
+    left: -0.05em;
+    right: -0.05em;
+    height: 0.4em;
+    background: var(--giallo);
+    z-index: -1;
+    transform: rotate(-0.5deg);
+  }
+  
+  .hero-lead {
+    font-size: 20px;
+    color: var(--grigio);
+    max-width: 560px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+  
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  
+  .btn-primary {
+    background: var(--nero);
+    color: var(--bianco);
+    padding: 18px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { 
+    background: var(--verde);
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+    color: var(--nero);
+    padding: 18px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--verde); }
+  .btn-secondary::after { content: " →"; }
+  
+  .hero-trust {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--grigio);
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trust-item::before {
+    content: "✓";
+    color: var(--verde);
+    font-weight: bold;
+  }
+  
+  /* ─── DEMO DOCUMENT ─── */
+  .demo-section {
+    padding: 80px 0;
+    background: var(--crema);
+    position: relative;
+  }
+  
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  
+  .demo-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 16px;
+  }
+  .demo-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(36px, 4.5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .demo-title em { color: var(--verde); font-style: italic; }
+  
+  .doc-before, .doc-after {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  
+  .doc-header {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #D4CFC0;
+  }
+  
+  .doc-before {
+    font-family: 'Times New Roman', serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #333;
+    position: relative;
+  }
+  .doc-before .stamp {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--rosso-stamp);
+    border: 2px solid var(--rosso-stamp);
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    transform: rotate(-6deg);
+    opacity: 0.8;
+  }
+  .doc-before p { margin-bottom: 12px; }
+  .doc-before .official { color: var(--grigio); font-size: 11px; }
+  .doc-before strong { color: var(--nero); }
+  
+  .doc-after {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F5F9F7 100%);
+    border: 1px solid #E0EBE5;
+  }
+  .doc-after h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: var(--verde);
+  }
+  .doc-after .section {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E8EFEA;
+  }
+  .doc-after .section:last-child { border-bottom: none; }
+  .doc-after .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .doc-after .section-content {
+    font-size: 15px;
+    color: var(--nero);
+    line-height: 1.5;
+  }
+  .doc-after .urgent {
+    background: #FFF4E5;
+    border-left: 3px solid var(--giallo);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  
+  .arrow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 60px;
+    color: var(--verde);
+    font-style: italic;
+  }
+  
+  /* ─── FEATURES ─── */
+  .features {
+    padding: 120px 0;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 64px;
+  }
+  
+  .feature {
+    position: relative;
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--nero);
+    color: var(--giallo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 24px;
+    font-style: italic;
+    margin-bottom: 24px;
+    border-radius: 12px;
+  }
+  .feature h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .feature p {
+    color: var(--grigio);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  /* ─── SOCIAL PROOF ─── */
+  .proof {
+    padding: 80px 0;
+    background: var(--nero);
+    color: var(--bianco);
+  }
+  .proof-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 64px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .proof-title em { color: var(--giallo); font-style: italic; }
+  
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .testimonial {
+    background: rgba(255,255,255,0.05);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .testimonial-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    color: var(--bianco);
+  }
+  .testimonial-quote::before {
+    content: "„";
+    font-size: 48px;
+    color: var(--giallo);
+    display: block;
+    line-height: 0.5;
+    margin-bottom: 8px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--giallo);
+    color: var(--nero);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .author-name { font-weight: 600; }
+  .author-role { color: #888; font-size: 13px; }
+  
+  /* ─── PRICING ─── */
+  .pricing {
+    padding: 120px 0;
+    background: var(--crema);
+  }
+  
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .pricing-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .pricing-header h2 em { color: var(--verde); font-style: italic; }
+  .pricing-header p {
+    font-size: 18px;
+    color: var(--grigio);
+  }
+  
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  
+  .plan {
+    background: white;
+    padding: 40px 32px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .plan:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+  .plan.featured {
+    border-color: var(--verde);
+    background: linear-gradient(145deg, #FFFFFF 0%, #F5F9F7 100%);
+  }
+  .plan.featured::before {
+    content: "CEL MAI ALES";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--verde);
+    color: var(--bianco);
+    padding: 4px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  
+  .plan-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .plan-desc {
+    color: var(--grigio);
+    font-size: 14px;
+    margin-bottom: 24px;
+    height: 40px;
+  }
+  .plan-price {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+  .plan-price .currency {
+    font-size: 24px;
+    vertical-align: top;
+    margin-right: 4px;
+  }
+  .plan-period {
+    color: var(--grigio);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  .plan-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .plan-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid #F0EDE5;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .plan-features li::before {
+    content: "✓";
+    color: var(--verde);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .plan-features li.disabled {
+    color: #999;
+    text-decoration: line-through;
+  }
+  .plan-features li.disabled::before {
+    content: "×";
+    color: #999;
+  }
+  .plan-cta {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .plan-cta.outline {
+    border: 1.5px solid var(--nero);
+    color: var(--nero);
+  }
+  .plan-cta.outline:hover { background: var(--nero); color: var(--bianco); }
+  .plan-cta.filled {
+    background: var(--verde);
+    color: var(--bianco);
+  }
+  .plan-cta.filled:hover { background: var(--nero); }
+  
+  /* ─── FAQ ─── */
+  .faq {
+    padding: 120px 0;
+  }
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    text-align: center;
+    margin-bottom: 64px;
+    letter-spacing: -0.02em;
+  }
+  .faq-title em { color: var(--verde); font-style: italic; }
+  
+  details {
+    border-bottom: 1px solid #E5E3DD;
+    padding: 24px 0;
+    cursor: pointer;
+  }
+  details:first-of-type { border-top: 1px solid #E5E3DD; }
+  summary {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 32px;
+    color: var(--verde);
+    transition: transform 0.3s;
+  }
+  details[open] summary::after { content: "−"; }
+  details p {
+    margin-top: 16px;
+    color: var(--grigio);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  
+  /* ─── CTA FINALE ─── */
+  .cta-final {
+    padding: 120px 0;
+    background: var(--nero);
+    color: var(--bianco);
+    text-align: center;
+  }
+  .cta-final h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+  }
+  .cta-final h2 em { color: var(--giallo); font-style: italic; }
+  .cta-final p {
+    font-size: 20px;
+    color: #AAA;
+    margin-bottom: 40px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-final .btn-primary {
+    background: var(--giallo);
+    color: var(--nero);
+    font-size: 18px;
+    padding: 20px 40px;
+  }
+  .cta-final .btn-primary:hover {
+    background: var(--bianco);
+    transform: translateY(-2px);
+  }
+  
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--nero);
+    color: #888;
+    padding: 48px 0 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 32px;
+  }
+  footer h4 {
+    color: var(--bianco);
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 6px; }
+  footer a { color: #888; text-decoration: none; }
+  footer a:hover { color: var(--bianco); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 13px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .arrow-connector { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .testimonials { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    nav { display: none; }
+    .hero-trust { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="active">🇷🇴 Română</span>
+  <span>🇮🇹 Italiano</span>
+  <span>🇬🇧 English</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">Burocrazia<em> Spiegata</em></div>
+    <nav class="nav-right">
+      <a href="#come" class="btn-small">Cum funcționează</a>
+      <a href="#prezzi" class="btn-small">Prețuri</a>
+      <a href="https://app.burocraziaspiegata.it" class="btn-small btn-filled">Încearcă gratis</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Pentru românii din Italia</div>
+    <h1>Înțelege orice <em>document italian</em> în <span class="highlight">30 secunde</span>.</h1>
+    <p class="hero-lead">
+      Upload PDF, fotografie sau scanare. AI-ul nostru îți explică ce spune documentul, 
+      ce trebuie să faci, până când — în română curată. Fără avvocati, fără CAF, fără stres.
+    </p>
+    <div class="hero-cta">
+      <a href="https://app.burocraziaspiegata.it" class="btn-primary">Explică primul document — GRATIS</a>
+      <a href="#come" class="btn-secondary">Vezi cum funcționează</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-item">Primul document gratuit</span>
+      <span class="trust-item">Fără abonament obligatoriu</span>
+      <span class="trust-item">Documentul tău rămâne privat</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-section" id="come">
+  <div class="container">
+    <p class="demo-eyebrow">EXEMPLU REAL</p>
+    <h2 class="demo-title">De la <em>„nu înțeleg nimic"</em> la „știu exact ce să fac".</h2>
+    
+    <div class="demo-grid">
+      <!-- DOCUMENT ORIGINAL -->
+      <div class="doc-before">
+        <div class="doc-header">ÎNAINTE — Documentul original</div>
+        <div class="stamp">URGENTE</div>
+        <p class="official"><strong>AGENZIA DELLE ENTRATE</strong><br>
+        Direzione Provinciale di Vicenza<br>
+        Prot. n. 2026/AE/VI-4829</p>
+        <br>
+        <p>Oggetto: <strong>Avviso bonario ex art. 36-bis DPR 600/73</strong></p>
+        <br>
+        <p>Con la presente si comunica che dalla liquidazione automatizzata della dichiarazione dei redditi modello 730/2025, riferita all'anno d'imposta 2024, risultano irregolarità per le quali è dovuto il pagamento di:</p>
+        <br>
+        <p><strong>€ 847,32</strong> (comprensivo di sanzioni ridotte e interessi)</p>
+        <br>
+        <p>Il versamento dovrà essere effettuato entro <strong>30 giorni</strong> dalla ricezione del presente avviso mediante modello F24, utilizzando i codici tributo indicati...</p>
+      </div>
+      
+      <!-- EXPLICAȚIE -->
+      <div class="doc-after">
+        <div class="doc-header" style="color: var(--verde);">DUPĂ — Explicația în română</div>
+        <h3>📋 Ce ai primit</h3>
+        
+        <div class="section">
+          <div class="section-label">🔍 Ce spune documentul</div>
+          <div class="section-content">
+            Agenția de Finanțe italiană a verificat declarația ta de venit din 2024 (modelul 730) 
+            și a găsit o eroare — lipsește o plată. <strong>Trebuie să plătești €847,32.</strong>
+          </div>
+        </div>
+        
+        <div class="section">
+          <div class="section-label">⚡ Ce trebuie să faci</div>
+          <div class="section-content">
+            1. Mergi la Poșta sau banca ta<br>
+            2. Cere modulul F24 (ți-l dau gratis)<br>
+            3. Copiezi codurile de pe document<br>
+            4. Plătești €847,32
+          </div>
+        </div>
+        
+        <div class="section">
+          <div class="section-label">⏰ Până când</div>
+          <div class="section-content">
+            <strong>30 de zile</strong> de la primire. Data pe plic = ziua 1.
+            <div class="urgent">⚠️ Dacă nu plătești în 30 de zile, amenda crește cu 30%</div>
+          </div>
+        </div>
+        
+        <div class="section">
+          <div class="section-label">💡 Sfat practic</div>
+          <div class="section-content">
+            Dacă crezi că suma e greșită, poți contesta. Ai 60 de zile să mergi la CAF sau avvocato. 
+            Dar atenție: dacă pierzi contestația, plătești 100% (nu redusă).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <p class="demo-eyebrow" style="text-align:center;">DE CE BUROCRAZIA SPIEGATA</p>
+    <h2 class="demo-title" style="text-align:center; margin:0 auto;">Simplu. Sigur. <em>În limba ta.</em></h2>
+    
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">1</div>
+        <h3>Upload și gata</h3>
+        <p>PDF, fotografie de la telefon, scanare. AI-ul procesează orice document italian — de la Agenzia Entrate la INPS, de la multe la contracte de muncă.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">2</div>
+        <h3>Explicație clară</h3>
+        <p>Nu doar traducere. Explicație structurată: ce spune, ce trebuie să faci, până când, ce riști. Exact ce ai întreba un avocat — doar că gratis primul document.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">3</div>
+        <h3>Privat și sigur</h3>
+        <p>Documentul tău nu este păstrat, nu e folosit pentru antrenare AI, nu e văzut de nimeni. Se șterge automat după 24 de ore.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof">
+  <div class="container">
+    <h2 class="proof-title">De la oameni care <em>au trecut prin asta</em>.</h2>
+    
+    <div class="testimonials">
+      <div class="testimonial">
+        <p class="testimonial-quote">Am primit o scrisoare de la INPS care mă speria de moarte. Credeam că am făcut ceva ilegal. În 30 de secunde am aflat că era doar o notificare normală. Nu mai plătesc €50 la CAF pentru așa ceva.</p>
+        <div class="testimonial-author">
+          <div class="avatar">M</div>
+          <div>
+            <div class="author-name">Mihaela P.</div>
+            <div class="author-role">Badantă, Treviso</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">Lucrez în construcții, nu am timp pentru birocrație. Aplicația m-a ajutat cu un contract pe care trebuia să-l semnez a doua zi. Mi-a explicat că conținea o clauză dubioasă. Nu l-am semnat.</p>
+        <div class="testimonial-author">
+          <div class="avatar">I</div>
+          <div>
+            <div class="author-name">Ionel S.</div>
+            <div class="author-role">Muncitor, Vicenza</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">Sunt în Italia de 12 ani și tot nu înțeleg documentele. Acum le înțeleg. Simplu așa. Și pot să-i ajut și pe alții — colegii de la muncă îmi trimit documente prin WhatsApp.</p>
+        <div class="testimonial-author">
+          <div class="avatar">E</div>
+          <div>
+            <div class="author-name">Elena T.</div>
+            <div class="author-role">Asistentă medicală, Padova</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="prezzi">
+  <div class="container">
+    <div class="pricing-header">
+      <h2>Prețuri <em>oneste</em>. Primul document gratis.</h2>
+      <p>Alegi tu ce plătești. Sau plătești doar când ai nevoie.</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- FREE -->
+      <div class="plan">
+        <h3 class="plan-name">Prova</h3>
+        <p class="plan-desc">Pentru a vedea cum funcționează</p>
+        <div class="plan-price"><span class="currency">€</span>0</div>
+        <p class="plan-period">pentru totdeauna</p>
+        <ul class="plan-features">
+          <li>1 document gratuit</li>
+          <li>Explicație completă</li>
+          <li>Toate tipurile de documente</li>
+          <li class="disabled">Documente nelimitate</li>
+          <li class="disabled">Salvare istoric</li>
+        </ul>
+        <a href="https://app.burocraziaspiegata.it" class="plan-cta outline">Începe acum</a>
+      </div>
+      
+      <!-- PERSONAL (FEATURED) -->
+      <div class="plan featured">
+        <h3 class="plan-name">Personale</h3>
+        <p class="plan-desc">Pentru o familie sau o persoană</p>
+        <div class="plan-price"><span class="currency">€</span>9<span style="font-size:20px;">,90</span></div>
+        <p class="plan-period">per lună, anulezi oricând</p>
+        <ul class="plan-features">
+          <li>Documente <strong>nelimitate</strong></li>
+          <li>Explicație în română + italiană</li>
+          <li>Istoric documente (30 zile)</li>
+          <li>Suport prin WhatsApp</li>
+          <li>Notificări pentru termene</li>
+        </ul>
+        <a href="https://app.burocraziaspiegata.it" class="plan-cta filled">Alege Personale</a>
+      </div>
+      
+      <!-- PRO -->
+      <div class="plan">
+        <h3 class="plan-name">Pro</h3>
+        <p class="plan-desc">Pentru profesioniști și familii mari</p>
+        <div class="plan-price"><span class="currency">€</span>19<span style="font-size:20px;">,90</span></div>
+        <p class="plan-period">per lună, anulezi oricând</p>
+        <ul class="plan-features">
+          <li>Tot ce include Personale</li>
+          <li>Istoric nelimitat</li>
+          <li>Prioritate în procesare</li>
+          <li>Chat direct cu un expert</li>
+          <li>Până la 5 conturi family</li>
+        </ul>
+        <a href="https://app.burocraziaspiegata.it" class="plan-cta outline">Alege Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container faq-inner">
+    <h2 class="faq-title">Întrebări <em>frecvente</em></h2>
+    
+    <details>
+      <summary>Este legal? Înlocuiește avocatul sau CAF-ul?</summary>
+      <p>Burocrazia Spiegata este un serviciu de <strong>informare și înțelegere</strong>, nu de consultanță juridică. Îți explicăm ce spune documentul și ce acțiuni sunt cerute. Pentru decizii importante (contestații, procese), recomandăm întotdeauna consultarea unui avvocato sau CAF. Noi te ajutăm să ajungi acolo informat.</p>
+    </details>
+    <details>
+      <summary>Ce se întâmplă cu documentele mele? Sunt private?</summary>
+      <p>Documentele tale se șterg automat după 24 de ore. Nu sunt folosite pentru antrenarea AI-ului. Nu sunt văzute de niciun om. Întreaga procesare este automată și criptată. Vezi politica noastră de confidențialitate completă.</p>
+    </details>
+    <details>
+      <summary>Ce tipuri de documente pot fi explicate?</summary>
+      <p>Orice document birocratic italian: Agenzia delle Entrate (730, F24, cartelle), INPS (pensione, NASpI, bonusuri), Permessi di soggiorno, Contracte de muncă, Multe și sancțiuni (CDS, RCA), Comunicări de la Questura/Prefettura, Facturi contestabile, Contracte comerciale simple, Cereri de la Catasto.</p>
+    </details>
+    <details>
+      <summary>Cât de precis este AI-ul?</summary>
+      <p>AI-ul nostru este antrenat specific pe documente birocratice italiene și verificat de un specialist în drept administrativ. Precizia este peste 95% pentru documentele standard. Pentru cazuri complexe, recomandăm verificarea cu un specialist. Dacă găsești vreo eroare, rambursăm luna respectivă fără întrebări.</p>
+    </details>
+    <details>
+      <summary>Pot anula oricând?</summary>
+      <p>Da, absolut. Anulezi cu 1 click din contul tău. Fără întrebări, fără penalități, fără rețineri. Plătești doar lunile în care ai folosit serviciul.</p>
+    </details>
+    <details>
+      <summary>Cine este echipa din spate?</summary>
+      <p>Suntem români din Italia care am construit acest serviciu pentru că <strong>am trecut noi înșine prin frustrarea birocrației</strong>. Ne-am săturat să plătim €50-100 la CAF pentru documente simple. Știm durerea. Suntem aici să o rezolvăm.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="app">
+  <div class="container">
+    <h2>Primul document, <em>pe casa noastră.</em></h2>
+    <p>Încarcă un document italian acum. În 30 secunde, înțelegi totul.</p>
+    <a href="https://app.burocraziaspiegata.it" class="btn-primary">Upload document — GRATIS</a>
+    <p style="font-size: 14px; margin-top: 24px; opacity: 0.6;">Nu cerem card. Nu cerem cont. Doar documentul.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color: var(--bianco); margin-bottom: 12px;">Burocrazia<em style="color: var(--giallo);"> Spiegata</em></div>
+        <p>Făcut în Vicenza de români pentru români.<br>Construim pentru toți cei care se luptă cu hârtiile italiene.</p>
+      </div>
+      <div>
+        <h4>Produs</h4>
+        <ul>
+          <li><a href="#come">Cum funcționează</a></li>
+          <li><a href="#prezzi">Prețuri</a></li>
+          <li><a href="https://app.burocraziaspiegata.it">Încearcă gratis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://app.burocraziaspiegata.it/privacy-policy">Confidențialitate</a></li>
+          <li><a href="https://app.burocraziaspiegata.it/cookie-policy">Termeni & Cookie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:ciao@burocraziaspiegata.it">Email</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Burocrazia Spiegata · Vicenza, Italia · P.IVA 0000000000
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
